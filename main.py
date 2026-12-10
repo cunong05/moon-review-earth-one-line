@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+"""One Line: The Moon's Review of Earth.
+
+Writes a single line (at most 140 characters) in the voice of the Moon,
+reviewing Earth after watching it for four billion years, to entry.txt.
+"""
+
+import os
+
+ENTRY = (
+    "Four billion years I have pulled your tides; your thanks was "
+    "footprints, a flag, and a telescope aimed at my face."
+)
+
+
+def main():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
+
+
+if __name__ == "__main__":
+    main()
