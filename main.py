@@ -3,9 +3,13 @@
 
 Writes a single line (at most 140 characters) in the voice of the Moon,
 reviewing Earth after watching it for four billion years, to entry.txt.
+The entry must be a single line of at most MAX_CHARS characters, and the
+guard in main() enforces that contract before anything is written.
 """
 
 import os
+
+MAX_CHARS = 140
 
 ENTRY = (
     "Four billion years I have pulled your tides; your thanks was "
@@ -14,7 +18,7 @@ ENTRY = (
 
 
 def main():
-    if "\n" in ENTRY or len(ENTRY) > 140:
+    if "\n" in ENTRY or len(ENTRY) > MAX_CHARS:
         raise ValueError("entry must be a single line of at most 140 characters")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
