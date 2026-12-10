@@ -14,6 +14,8 @@ ENTRY = (
 
 
 def main():
+    if "\n" in ENTRY or len(ENTRY) > 140:
+        raise ValueError("entry must be a single line of at most 140 characters")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
